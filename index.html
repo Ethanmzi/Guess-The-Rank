@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GuessTheRank - Devine le rang League of Legends">
+    <title>GuessTheRank - Le Quiz Ultime</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png.webp">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">GUESS<span class="accent-color">THE</span>RANK</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Jouer</a></li>
+                <li><a href="#games">Les Jeux</a></li>
+                <li><a href="#tuto">Règles</a></li>
+                <li><a href="#submit">Envoyer un Clip</a></li>
+            </ul>
+            <div class="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <span class="badge">SAISON 2026</span>
+            <h1>Sauras-tu deviner leur <span class="text-gradient">ELO</span> ?</h1>
+            <p>Regarde les clips, analyse le skill et prouve que tu n'es pas "Hardstuck".</p>
+            <a href="#games" class="btn-cta">LANCER UNE PARTIE</a>
+        </div>
+    </section>
+
+    <section id="game-interface" class="game-overlay hidden">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="score-board">Score: <span id="score">0</span> / 5</div>
+                <button id="quit-game" class="btn-quit">✖ Quitter</button>
+            </div>
+
+            <div class="video-wrapper">
+                <video id="game-video" controls playsinline>
+                    <source src="" type="video/mp4">
+                    Ton navigateur ne supporte pas la vidéo.
+                </video>
+            </div>
+
+            <div class="ranks-grid">
+                <button class="rank-btn" data-rank="iron">
+                    <img src="assets/ranks/iron.webp" alt="Iron">
+                    <span>IRON</span>
+                </button>
+                <button class="rank-btn" data-rank="bronze">
+                    <img src="assets/ranks/bronze.webp" alt="Bronze">
+                    <span>BRONZE</span>
+                </button>
+                <button class="rank-btn" data-rank="silver">
+                    <img src="assets/ranks/silver.webp" alt="Silver">
+                    <span>SILVER</span>
+                </button>
+                <button class="rank-btn" data-rank="gold">
+                    <img src="assets/ranks/gold.webp" alt="Gold">
+                    <span>GOLD</span>
+                </button>
+                <button class="rank-btn" data-rank="platinum">
+                    <img src="assets/ranks/platinum.webp" alt="Platinum">
+                    <span>PLATINUM</span>
+                </button>
+                <button class="rank-btn" data-rank="emerald">
+                    <img src="assets/ranks/emerald.webp" alt="Emerald">
+                    <span>EMERALD</span>
+                </button>
+                <button class="rank-btn" data-rank="diamond">
+                    <img src="assets/ranks/diamond.webp" alt="Diamond">
+                    <span>DIAMOND</span>
+                </button>
+                <button class="rank-btn" data-rank="master">
+                    <img src="assets/ranks/master.webp" alt="Master">
+                    <span>MASTER</span>
+                </button>
+                <button class="rank-btn" data-rank="grandmaster">
+                    <img src="assets/ranks/grandmaster.webp" alt="Grandmaster">
+                    <span>G.MASTER</span>
+                </button>
+                <button class="rank-btn" data-rank="challenger">
+                    <img src="assets/ranks/challenger.webp" alt="Challenger">
+                    <span>CHALL</span>
+                </button>
+            </div>
+
+            <div id="result-overlay" class="result-hidden">
+                <h2 id="result-title">GAGNÉ !</h2>
+                <div class="rank-reveal-container">
+                    <img id="rank-image" src="" alt="Vrai Rank">
+                    <p id="true-rank-text">C'était GOLD</p>
+                </div>
+                <button id="next-clip-btn" class="btn-cta">Clip Suivant</button>
+            </div>
+            <div id="end-screen" class="result-hidden">
+                <h2>PARTIE TERMINÉE</h2>
+                <p class="final-score-text">Ton score final</p>
+                <div class="final-score-display">
+                    <span id="final-score-number">0</span> / 5
+                </div>
+                <p id="final-message">Pas mal !</p>
+                
+                <div class="end-actions">
+                    <button id="restart-btn" class="btn-cta">REJOUER</button>
+                    <button id="quit-final-btn" class="btn-quit" style="margin-top:10px;">Retour au Menu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="section-padding">
+        <h2 class="section-title">Choisis ton Jeu</h2>
+        <div class="cards-container">
+            <article class="card">
+                <div class="card-icon">⚔️</div>
+                <h3>League of Legends</h3>
+                <p>Du Iron au Challenger. Analyse les mécaniques.</p>
+                <button id="play-lol" class="btn-card">JOUER À LOL</button>
+            </article>
+            <article class="card">
+                <div class="card-icon">🔫</div>
+                <h3>Valorant</h3>
+                <p>Crosshair placement et lineups.</p>
+                <button class="btn-card">Bientôt disponible</button>
+            </article>
+            <article class="card">
+                <div class="card-icon">⚽</div>
+                <h3>Rocket League</h3>
+                <p>Flip resets et aériennes.</p>
+                <button class="btn-card">Bientôt disponible</button>
+            </article>
+        </div>
+    </section>
+
+    <section id="tuto" class="split-section">
+        <div class="split-image">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1000&auto=format&fit=crop" alt="Setup Gaming" loading="lazy">
+        </div>
+        <div class="split-content">
+            <h2>Comment jouer ?</h2>
+            <ul class="steps-list">
+                <li><strong>1. Visionne :</strong> Un clip aléatoire se lance.</li>
+                <li><strong>2. Analyse :</strong> Juge le niveau de jeu.</li>
+                <li><strong>3. Vote :</strong> Clique sur le rang estimé.</li>
+                <li><strong>4. Score :</strong> Tente de faire 5/5 !</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq-container">
+            <details class="faq-item">
+                <summary>C'est gratuit ?</summary>
+                <div class="faq-content">Oui, 100% gratuit.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Comment envoyer mon clip ?</summary>
+                <div class="faq-content">Utilise le formulaire ci-dessous.</div>
+            </details>
+        </div>
+    </section>
+
+    <section id="submit" class="section-padding bg-darker">
+        <h2 class="section-title">Propose un Clip</h2>
+        <form class="contact-form">
+            <input type="email" placeholder="Ton Email" required>
+            <input type="text" placeholder="Le Rang du clip" required>
+            <textarea rows="4" placeholder="Lien du clip..." required></textarea>
+            <button type="submit" class="btn-submit">ENVOYER</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 GuessTheRank. Projet étudiant.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
